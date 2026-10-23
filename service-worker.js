@@ -1,8 +1,8 @@
 // ── Morning Pride — MP Composite Crafter PWA ─────────────────────────────────
-// Service Worker v8.0 — Cache-first, fully offline capable
+// Service Worker v10.0 — Cache-first, fully offline capable
 // Update CACHE_NAME whenever you redeploy to force clients to refresh.
 
-const CACHE_NAME = 'mp-crafter-v9';
+const CACHE_NAME = 'mp-crafter-v10';
 
 const FILES_TO_CACHE = [
   './index.html',

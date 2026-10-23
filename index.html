@@ -265,6 +265,24 @@
   .ps-contacts { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:8px; }
   .ps-reps { font-size:11px; font-weight:700; color:#d9b45a; line-height:1.7; }
   .ps-web { font-size:15px; font-weight:800; color:#d9b45a; }
+  /* ────────────────────────────── PFAS-Free filter */
+  .pfas-bar { display:flex; align-items:center; gap:12px; margin:0 0 16px; flex-wrap:wrap; }
+  .pfas-toggle { display:inline-flex; align-items:center; gap:9px; padding:10px 15px;
+    border-radius:11px; border:1.5px solid var(--border); background:rgba(255,255,255,0.05);
+    color:var(--muted); font-size:13px; font-weight:700; cursor:pointer; min-height:44px;
+    transition:all .18s; -webkit-tap-highlight-color:transparent; }
+  .pfas-toggle:active { transform:scale(.99); }
+  .pfas-toggle .pfas-dot { width:18px; height:18px; border-radius:6px; border:1.5px solid var(--dim);
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:transparent; transition:all .18s; }
+  .pfas-toggle.active { background:rgba(16,185,129,.16); border-color:rgba(16,185,129,.5); color:#6ee7b7; }
+  .pfas-toggle.active .pfas-dot { background:var(--green); border-color:var(--green); color:#fff; }
+  .pfas-note { font-size:12px; color:#6ee7b7; font-weight:600; }
+  .rh-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .rh-top .code-badge { margin-bottom:0; }
+  .pfas-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px;
+    font-size:11px; font-weight:800; letter-spacing:.03em; white-space:nowrap; }
+  .pfas-badge.yes { background:rgba(16,185,129,.18); color:#34d399; border:1px solid rgba(16,185,129,.35); }
+  .pfas-badge.no  { background:rgba(245,158,11,.16); color:#fcd34d; border:1px solid rgba(245,158,11,.33); }
 </style>
 </head>
 <body>
@@ -286,6 +304,12 @@
     <button class="tab" id="tab-code" role="tab" aria-selected="false" onclick="switchMode('code')">&#x1F522; Code</button>
     <button class="tab" id="tab-range" role="tab" aria-selected="false" onclick="switchMode('range')">&#x1F3AF; Desired Range</button>
     <button class="tab" id="tab-compare" role="tab" aria-selected="false" onclick="switchMode('compare')">&#x2696;&#xFE0F; Compare</button>
+  </div>
+  <div class="pfas-bar">
+    <button class="pfas-toggle" id="pfas-toggle" aria-pressed="false" onclick="togglePfas()">
+      <span class="pfas-dot" id="pfas-dot" aria-hidden="true">&#x2713;</span> PFAS&#8209;Free Only
+    </button>
+    <span class="pfas-note" id="pfas-note"></span>
   </div>
   <!-- Component Lookup panel -->
   <div id="panel-dropdown">
@@ -557,7 +581,9 @@ function metricCard(label, value, unit, icon, cls, desc) {
   return '<div class="metric ' + cls + '"><div class="metric-icon">' + icon + '</div><div class="metric-value">' + fmt(value) + '</div><div class="metric-unit">' + unit + '</div><div class="metric-label">' + label + '</div><div class="metric-desc">' + desc + '</div></div>';
 }
 function buildResultHTML(r) {
-  var header = '<div class="result-header"><span class="code-badge">Code: ' + r.code + '</span><div class="composite-name">' + r.shell + '<br>' + r.thermal + ' \u00b7 ' + r.moisture + '</div></div>';
+  var pf = isPfas(r);
+  var pfasBadge = '<span class="pfas-badge ' + (pf ? 'yes' : 'no') + '">' + (pf ? '\u2713 PFAS-Free' : '\u2715 Not PFAS-Free') + '</span>';
+  var header = '<div class="result-header"><div class="rh-top"><span class="code-badge">Code: ' + r.code + '</span>' + pfasBadge + '</div><div class="composite-name">' + r.shell + '<br>' + r.thermal + ' \u00b7 ' + r.moisture + '</div></div>';
   return '<div class="card results">' + header + '<div class="metrics">' +
     metricCard('TPP', r.tpp, 'cal/cm\u00b2', '\uD83D\uDD25', 'tpp', 'Thermal Protective Performance') +
     metricCard('RET', r.ret, 'm\u00b2\u00b7Pa/W', '\uD83D\uDCA7', 'ret', 'Resistance to Evaporative Heat') +
@@ -585,9 +611,64 @@ function unique(arr) {
   return Array.from(new Set(arr)).sort();
 }
 
+// ────────────────────────────── PFAS-Free filter
+// Approved PFAS-free moisture barriers: a composite is PFAS-free if its moisture
+// barrier name contains any keyword below. To approve another barrier, add a
+// distinctive keyword from its name to this list.
+var PFAS_FREE_BARRIERS = ['Innovate', 'Milliken Assure'];
+function isPfas(r) {
+  var m = (r.moisture || '').toLowerCase();
+  return PFAS_FREE_BARRIERS.some(function(k){ return m.indexOf(k.toLowerCase()) !== -1; });
+}
+var pfasOnly = false;
+function baseData() { return pfasOnly ? DATA.filter(isPfas) : DATA; }
+
+function togglePfas() {
+  pfasOnly = !pfasOnly;
+  var btn = document.getElementById('pfas-toggle');
+  btn.classList.toggle('active', pfasOnly);
+  btn.setAttribute('aria-pressed', pfasOnly ? 'true' : 'false');
+  document.getElementById('pfas-note').textContent =
+    pfasOnly ? ('Showing ' + DATA.filter(isPfas).length + ' PFAS-free composites') : '';
+  // Re-validate selections and refresh every mode against the active dataset
+  revalidateComponent();
+  repopulateSelects();
+  recomputeComponentResult();
+  onRangeChange();
+  [1,2,3].forEach(function(s){ revalidateCmp(s); cmpRepopulate(s); cmpSyncCode(s); });
+  renderCompare();
+}
+function revalidateComponent() {
+  ['shell','thermal','moisture'].forEach(function(f){
+    if (componentValues[f] && !baseData().some(function(r){ return r[f] === componentValues[f]; })) {
+      componentValues[f] = '';
+      componentOrder = componentOrder.filter(function(x){ return x !== f; });
+    }
+  });
+}
+function recomputeComponentResult() {
+  var resultEl = document.getElementById('result-dropdown');
+  var clearEl  = document.getElementById('clear-dropdown');
+  if (componentValues.shell && componentValues.thermal && componentValues.moisture) {
+    var r = baseData().find(function(d){
+      return d.shell===componentValues.shell && d.thermal===componentValues.thermal && d.moisture===componentValues.moisture; });
+    if (r) { resultEl.innerHTML = buildResultHTML(r); clearEl.style.display = 'block'; }
+    else   { resultEl.innerHTML = ''; clearEl.style.display = 'none'; }
+  } else {
+    resultEl.innerHTML = '';
+    clearEl.style.display = (componentValues.shell||componentValues.thermal||componentValues.moisture) ? 'block' : 'none';
+  }
+}
+function revalidateCmp(n) {
+  var s = cmpState[n];
+  ['shell','thermal','moisture'].forEach(function(f){
+    if (s[f] && !baseData().some(function(r){ return r[f] === s[f]; })) s[f] = '';
+  });
+}
+
 // Filter DATA based on currently selected values, optionally ignoring one field
 function filterData(ignoreField) {
-  return DATA.filter(function(r) {
+  return baseData().filter(function(r) {
     if (ignoreField !== 'shell'    && componentValues.shell    && r.shell    !== componentValues.shell)    return false;
     if (ignoreField !== 'thermal'  && componentValues.thermal  && r.thermal  !== componentValues.thermal)  return false;
     if (ignoreField !== 'moisture' && componentValues.moisture && r.moisture !== componentValues.moisture)  return false;
@@ -638,7 +719,7 @@ function onComponentChange(field) {
   var clearEl  = document.getElementById('clear-dropdown');
 
   if (componentValues.shell && componentValues.thermal && componentValues.moisture) {
-    var r = DATA.find(function(d){
+    var r = baseData().find(function(d){
       return d.shell === componentValues.shell &&
              d.thermal === componentValues.thermal &&
              d.moisture === componentValues.moisture;
@@ -660,9 +741,9 @@ function clearDropdown() {
   componentValues = { shell: '', thermal: '', moisture: '' };
   componentOrder = [];
   // Reset all selects to full lists
-  var allShells    = unique(DATA.map(function(r){ return r.shell; }));
-  var allThermals  = unique(DATA.map(function(r){ return r.thermal; }));
-  var allMoistures = unique(DATA.map(function(r){ return r.moisture; }));
+  var allShells    = unique(baseData().map(function(r){ return r.shell; }));
+  var allThermals  = unique(baseData().map(function(r){ return r.thermal; }));
+  var allMoistures = unique(baseData().map(function(r){ return r.moisture; }));
   function fillSelect(id, items, placeholder) {
     var el = document.getElementById(id);
     el.innerHTML = '<option value="">' + placeholder + '</option>';
@@ -734,7 +815,7 @@ function onRangeChange() {
   var resEl = document.getElementById('result-range');
   var clrEl = document.getElementById('clear-range');
   if (!tppTier && !thlTier && !retTier) { resEl.innerHTML = ''; clrEl.style.display = 'none'; return; }
-  var results = DATA.filter(function(r) {
+  var results = baseData().filter(function(r) {
     if (tppTier && r.tpp === null) return false;
     if (thlTier && r.thl === null) return false;
     if (retTier && r.ret === null) return false;
@@ -773,7 +854,7 @@ function cmpIds(n){ return { shell:'cmp'+n+'-shell', thermal:'cmp'+n+'-thermal',
 // Filter DATA by a slot's own selections (optionally ignoring one field)
 function cmpFilter(n, ignoreField){
   var s = cmpState[n];
-  return DATA.filter(function(r){
+  return baseData().filter(function(r){
     if (ignoreField!=='shell'    && s.shell    && r.shell    !== s.shell)    return false;
     if (ignoreField!=='thermal'  && s.thermal  && r.thermal  !== s.thermal)  return false;
     if (ignoreField!=='moisture' && s.moisture && r.moisture !== s.moisture) return false;
@@ -895,7 +976,12 @@ function buildCompareTable(list){
     });
     return row+'</tr>';
   }
-  var body = textRow('Outer Shell','shell')+textRow('Thermal','thermal')+textRow('Moisture','moisture')
+  function pfasRow(){
+    var row='<tr><th class="cmp-rowlabel">PFAS-Free</th>';
+    list.forEach(function(r){ var pf=isPfas(r); row+='<td><span class="pfas-badge '+(pf?'yes':'no')+'">'+(pf?'✓ Yes':'✕ No')+'</span></td>'; });
+    return row+'</tr>';
+  }
+  var body = textRow('Outer Shell','shell')+textRow('Thermal','thermal')+textRow('Moisture','moisture')+pfasRow()
     + metricRow('TPP','tpp','cal/cm²',tppRating,best.tpp)
     + metricRow('RET','ret','m²·Pa/W',retRating,best.ret)
     + metricRow('THL','thl','W/m²',thlRating,best.thl);
@@ -947,7 +1033,12 @@ function buildPrintTable(list){
     });
     return row+'</tr>';
   }
-  var body = textRow('Outer Shell','shell')+textRow('Thermal Barrier','thermal')+textRow('Moisture Barrier','moisture')
+  function pfasRowP(){
+    var row='<tr><td class="ps-rl">PFAS-Free</td>';
+    list.forEach(function(r){ var pf=isPfas(r); row+='<td><span class="ps-tb '+(pf?'badge-excellent':'badge-low')+'">'+(pf?'Yes':'No')+'</span></td>'; });
+    return row+'</tr>';
+  }
+  var body = textRow('Outer Shell','shell')+textRow('Thermal Barrier','thermal')+textRow('Moisture Barrier','moisture')+pfasRowP()
     + metricRow('TPP','tpp','cal/cm²',tppRating,best.tpp)
     + metricRow('RET','ret','m²·Pa/W',retRating,best.ret)
     + metricRow('THL','thl','W/m²',thlRating,best.thl);
