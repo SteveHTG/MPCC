@@ -283,6 +283,92 @@
     font-size:11px; font-weight:800; letter-spacing:.03em; white-space:nowrap; }
   .pfas-badge.yes { background:rgba(16,185,129,.18); color:#34d399; border:1px solid rgba(16,185,129,.35); }
   .pfas-badge.no  { background:rgba(245,158,11,.16); color:#fcd34d; border:1px solid rgba(245,158,11,.33); }
+  /* ── Sign-in, license and admin (MPCC accounts) ───────────────────────── */
+  .acct-btn { margin-left:auto; flex-shrink:0; padding:8px 12px; border-radius:10px;
+    border:1.5px solid var(--border); background:var(--glass); color:var(--text);
+    font-size:13px; font-weight:600; cursor:pointer; min-height:40px; }
+  .acct-btn.hidden { display:none; }
+  #gate { position:fixed; inset:0; z-index:200; overflow-y:auto;
+    background:linear-gradient(160deg,#0d1b3e 0%,#13265a 60%,#0d1b3e 100%);
+    display:flex; align-items:flex-start; justify-content:center;
+    padding:40px 16px calc(40px + var(--safe-bottom)); }
+  #gate.hidden { display:none; }
+  .gate-card { width:100%; max-width:420px; background:var(--glass); border:1px solid var(--border);
+    border-radius:18px; padding:24px 20px; }
+  .gate-brand { text-align:center; margin-bottom:18px; }
+  .gate-brand h2 { font-size:20px; font-weight:800; letter-spacing:.01em; }
+  .gate-brand p { color:var(--muted); font-size:13px; margin-top:4px; }
+  .gate-card h3 { font-size:17px; margin-bottom:6px; }
+  .gate-card .gate-help { color:var(--muted); font-size:13px; line-height:1.5; margin-bottom:14px; }
+  .gate-card .field { margin-bottom:12px; }
+  .gate-card label { display:block; font-size:12px; font-weight:700; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+  .gate-card input[type=email], .gate-card input[type=password], .gate-card input[type=text],
+  .gate-card input[type=number], .gate-card input[type=date], .adm input[type=email],
+  .adm input[type=text], .adm input[type=number], .adm input[type=date] {
+    width:100%; padding:13px 14px; border-radius:10px; border:1.5px solid var(--border);
+    background:rgba(255,255,255,0.07); color:var(--text); font-size:16px; outline:none; min-height:48px; }
+  .gate-card input:focus, .adm input:focus { border-color:var(--blue); }
+  .gate-card input.otp { font-size:26px; letter-spacing:.35em; text-align:center; font-variant-numeric:tabular-nums; }
+  .btn-main { display:block; width:100%; padding:13px; border-radius:10px; border:none; min-height:48px;
+    background:linear-gradient(135deg,var(--blue),var(--blue2)); color:#fff;
+    font-weight:700; font-size:15px; cursor:pointer; box-shadow:0 2px 8px rgba(59,130,246,.3); }
+  .btn-main:disabled { opacity:.5; cursor:wait; }
+  .btn-link { background:none; border:none; color:var(--blue3); font-size:13px; font-weight:600;
+    cursor:pointer; padding:10px 0; text-decoration:underline; }
+  .gate-msg { font-size:13px; margin-top:10px; line-height:1.45; }
+  .gate-msg.err { color:#fca5a5; }
+  .gate-msg.ok { color:#6ee7b7; }
+  .qr-box { background:#fff; border-radius:12px; padding:12px; width:220px; height:220px;
+    margin:6px auto 12px; display:flex; align-items:center; justify-content:center; }
+  .qr-box img { width:196px; height:196px; }
+  .secret-box { font-family:ui-monospace,Consolas,monospace; font-size:13px; word-break:break-all;
+    background:rgba(255,255,255,.07); border:1px dashed var(--border); border-radius:8px;
+    padding:10px; margin-bottom:12px; user-select:all; }
+  .gate-steps { color:var(--muted); font-size:13px; line-height:1.55; margin:0 0 12px 18px; }
+  .toast { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(20px + var(--safe-bottom));
+    z-index:300; max-width:92%; background:#13265a; border:1px solid var(--border); color:var(--text);
+    padding:12px 16px; border-radius:12px; font-size:13px; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+  .acct-menu { position:fixed; top:64px; right:12px; z-index:150; width:260px; background:#13265a;
+    border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:0 12px 30px rgba(0,0,0,.45); }
+  .acct-menu.hidden { display:none; }
+  .acct-menu .who { font-weight:700; font-size:14px; word-break:break-all; }
+  .acct-menu .lic { color:var(--muted); font-size:12px; margin:4px 0 12px; }
+  .acct-menu button { display:block; width:100%; text-align:left; padding:10px 12px; margin-top:6px;
+    border-radius:10px; border:1px solid var(--border); background:var(--glass); color:var(--text);
+    font-size:14px; font-weight:600; cursor:pointer; }
+  /* Admin */
+  #admin { position:fixed; inset:0; z-index:180; overflow-y:auto; background:#0d1b3e;
+    padding:16px 14px calc(30px + var(--safe-bottom)); }
+  #admin.hidden { display:none; }
+  .adm { max-width:640px; margin:0 auto; }
+  .adm-top { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .adm-top h2 { font-size:19px; font-weight:800; flex:1; }
+  .adm .card { margin-bottom:14px; }
+  .adm h3 { font-size:15px; margin-bottom:10px; }
+  .adm .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .adm .field { margin-bottom:10px; }
+  .adm label { display:block; font-size:11px; font-weight:700; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px; }
+  .adm-search { margin-bottom:12px; }
+  .lic-row { border-top:1px solid var(--border); padding:12px 0; }
+  .lic-row:first-child { border-top:none; }
+  .lic-head { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .lic-name { font-weight:700; font-size:15px; }
+  .lic-mail { color:var(--muted); font-size:12px; word-break:break-all; }
+  .pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .pill.on { background:rgba(16,185,129,.18); color:#6ee7b7; }
+  .pill.off { background:rgba(239,68,68,.18); color:#fca5a5; }
+  .pill.warn { background:rgba(245,158,11,.18); color:#fcd34d; }
+  .lic-meta { color:var(--muted); font-size:12px; margin-top:4px; line-height:1.5; }
+  .lic-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .lic-actions button, .dev-row button { padding:7px 10px; border-radius:8px; border:1px solid var(--border);
+    background:var(--glass); color:var(--text); font-size:12px; font-weight:600; cursor:pointer; }
+  .lic-actions button.danger { color:#fca5a5; }
+  .lic-edit, .lic-devs { margin-top:10px; padding:10px; border-radius:10px; background:rgba(255,255,255,.04); }
+  .dev-row { display:flex; align-items:center; gap:8px; padding:6px 0; font-size:13px; }
+  .dev-row span { flex:1; }
+  .dev-row small { color:var(--muted); display:block; }
 </style>
 </head>
 <body>
@@ -293,8 +379,9 @@
     </div>
     <div class="header-text">
       <h1>MP Composite Crafter</h1>
-      <p>2026 Morning Pride Performance — NFPA 1970 &middot; 274 composites</p>
+      <p>2026 Morning Pride Performance — NFPA 1970 &middot; <span id="hdr-count">274</span> composites</p>
     </div>
+    <button id="acct-btn" class="acct-btn hidden" type="button" onclick="MPCC.toggleMenu()" aria-haspopup="menu">Account</button>
   </div>
 </header>
 <div class="app">
@@ -478,7 +565,9 @@
 </div>
 <script>
 
-const DATA = [{"shell":"05WKRS7-60-AL8 / 05WKRS7-60-AL8-M","thermal":"Q8","moisture":"GORE-TEX CROSSTECH® Prime Moisture Barrier","tpp":41.0,"ret":null,"thl":null,"code":"8022"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":36.9,"ret":18.0,"thl":283.0,"code":"16I7"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":37.9,"ret":20.0,"thl":270.0,"code":"16K7"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":36.1,"ret":19.0,"thl":257.0,"code":"16T7"},{"shell":"Armor AP","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":38.7,"ret":22.0,"thl":245.0,"code":"17B7"},{"shell":"Armor AP","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":36.4,"ret":20.0,"thl":259.0,"code":"17I7"},{"shell":"Armor AP","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":37.6,"ret":22.0,"thl":244.0,"code":"17K7"},{"shell":"Agility","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":35.6,"ret":19.0,"thl":275.0,"code":"38T7"},{"shell":"Agility","thermal":"Quantum 3D SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":37.6,"ret":21.0,"thl":242.0,"code":"38Z7"},{"shell":"Brigade 750","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":40.4,"ret":19.0,"thl":258.0,"code":"56A7"},{"shell":"Brigade 750","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":37.7,"ret":19.0,"thl":272.0,"code":"56I7"},{"shell":"Brigade 750","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":40.4,"ret":19.0,"thl":258.0,"code":"56W7"},{"shell":"PBI Max 7.0","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":38.8,"ret":23.0,"thl":242.0,"code":"62B7"},{"shell":"PBI Max 7.0","thermal":"Glide Ice with Nomex\u00ae Nano","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":36.6,"ret":22.0,"thl":248.0,"code":"62P7"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":39.6,"ret":20.0,"thl":250.0,"code":"75A7"},{"shell":"Pioneer\u2122","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":36.3,"ret":19.0,"thl":281.0,"code":"75I7"},{"shell":"Pioneer\u2122","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":39.8,"ret":20.0,"thl":264.0,"code":"75K7"},{"shell":"Pioneer\u2122","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":38.2,"ret":19.0,"thl":278.0,"code":"75T7"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":39.6,"ret":20.0,"thl":250.0,"code":"75W7"},{"shell":"Flex7","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Endure Moisture Barrier","tpp":35.7,"ret":20.0,"thl":268.0,"code":"96T7"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":35.4,"ret":35.0,"thl":263.0,"code":"16K4"},{"shell":"Armor AP","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":38.2,"ret":41.0,"thl":225.0,"code":"17B4"},{"shell":"Armor AP","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":36.0,"ret":38.0,"thl":234.0,"code":"17K4"},{"shell":"Agility","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":38.0,"ret":32.0,"thl":266.0,"code":"38T4"},{"shell":"Agility","thermal":"Titanium with Nomex\u00ae Nano","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":36.4,"ret":33.0,"thl":278.0,"code":"38U4"},{"shell":"Brigade 750","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":38.5,"ret":33.0,"thl":256.0,"code":"56A4"},{"shell":"Brigade 750","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":35.6,"ret":33.0,"thl":274.0,"code":"56I4"},{"shell":"Brigade 750","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":38.5,"ret":33.0,"thl":256.0,"code":"56W4"},{"shell":"PBI Max 7.0","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":39.3,"ret":37.0,"thl":239.0,"code":"62B4"},{"shell":"PBI Max 7.0","thermal":"Glide Ice with Nomex\u00ae Nano","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":35.0,"ret":35.0,"thl":268.0,"code":"62P4"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":40.5,"ret":33.0,"thl":249.0,"code":"75A4"},{"shell":"Pioneer\u2122","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":37.1,"ret":35.0,"thl":272.0,"code":"75B4"},{"shell":"Pioneer\u2122","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":39.0,"ret":33.0,"thl":270.0,"code":"75I4"},{"shell":"Pioneer\u2122","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":42.8,"ret":35.0,"thl":252.0,"code":"75K4"},{"shell":"Pioneer\u2122","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":37.8,"ret":34.0,"thl":268.0,"code":"75T4"},{"shell":"Pioneer\u2122","thermal":"Titanium with Nomex\u00ae Nano","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":35.7,"ret":33.0,"thl":271.0,"code":"75U4"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":40.5,"ret":33.0,"thl":249.0,"code":"75W4"},{"shell":"Flex7","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":37.7,"ret":37.0,"thl":240.0,"code":"96K4"},{"shell":"Flex7","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":35.8,"ret":32.0,"thl":253.0,"code":"96T4"},{"shell":"Flex7","thermal":"Titanium with Nomex\u00ae Nano","moisture":"GORE-TEX CROSSTECH\u00ae Innovate Moisture Barrier","tpp":35.0,"ret":33.0,"thl":267.0,"code":"96U4"},{"shell":"PBI Max 6.0 LP","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":35.7,"ret":21.0,"thl":235.0,"code":"12B2"},{"shell":"PBI Max 6.0 LP","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":36.6,"ret":23.0,"thl":244.0,"code":"12B7"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.5,"ret":19.0,"thl":274.0,"code":"16B2"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":36.8,"ret":17.0,"thl":285.0,"code":"16I2"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.9,"ret":18.0,"thl":274.0,"code":"16K2"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.1,"ret":19.0,"thl":262.0,"code":"16T2"},{"shell":"Armor AP","thermal":"Q8","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":35.4,"ret":24.0,"thl":222.0,"code":"1722"},{"shell":"Armor AP","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.1,"ret":21.0,"thl":226.0,"code":"17A2"},{"shell":"Armor AP","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":38.2,"ret":23.0,"thl":235.0,"code":"17B2"},{"shell":"Armor AP","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":35.0,"ret":21.0,"thl":236.0,"code":"17K2"},{"shell":"Armor AP","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":41.4,"ret":25.0,"thl":207.0,"code":"17V2"},{"shell":"Armor AP","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.1,"ret":21.0,"thl":226.0,"code":"17W2"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":38.5,"ret":17.0,"thl":258.0,"code":"38A2"},{"shell":"Agility","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":39.8,"ret":19.0,"thl":270.0,"code":"38B2"},{"shell":"Agility","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":35.2,"ret":18.0,"thl":265.0,"code":"38T2"},{"shell":"Agility","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":44.1,"ret":23.0,"thl":240.0,"code":"38V2"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":38.5,"ret":17.0,"thl":258.0,"code":"38W2"},{"shell":"Brigade 750","thermal":"Q8","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":40.1,"ret":25.0,"thl":210.0,"code":"5622"},{"shell":"Brigade 750","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":38.2,"ret":19.0,"thl":266.0,"code":"56B2"},{"shell":"Brigade 750","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":38.5,"ret":17.0,"thl":289.0,"code":"56I2"},{"shell":"PBI Max 7.0","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":36.1,"ret":22.0,"thl":237.0,"code":"62B2"},{"shell":"PBI Max 7.0","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":35.0,"ret":19.0,"thl":250.0,"code":"62I2"},{"shell":"PBI Max 7.0","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":36.6,"ret":19.0,"thl":241.0,"code":"62T2"},{"shell":"PBI Max 7.0","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":42.3,"ret":22.0,"thl":239.0,"code":"62V2"},{"shell":"PBI Max 6.0","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":35.7,"ret":21.0,"thl":235.0,"code":"72B2"},{"shell":"PBI Max 6.0","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":36.6,"ret":23.0,"thl":244.0,"code":"72B7"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":40.1,"ret":19.0,"thl":251.0,"code":"75A2"},{"shell":"Pioneer\u2122","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":42.6,"ret":19.0,"thl":268.0,"code":"75B2"},{"shell":"Pioneer\u2122","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.5,"ret":17.0,"thl":277.0,"code":"75I2"},{"shell":"Pioneer\u2122","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.9,"ret":19.0,"thl":262.0,"code":"75K2"},{"shell":"Pioneer\u2122","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.1,"ret":17.0,"thl":274.0,"code":"75T2"},{"shell":"Pioneer\u2122","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.5,"ret":20.0,"thl":243.0,"code":"75V2"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":40.1,"ret":19.0,"thl":251.0,"code":"75W2"},{"shell":"Advance","thermal":"Q8","moisture":"Stedair 3000","tpp":40.1,"ret":25.0,"thl":215.0,"code":"892D"},{"shell":"Advance","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":38.7,"ret":19.0,"thl":256.0,"code":"89I2"},{"shell":"Flex7","thermal":"Q8","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":36.7,"ret":21.0,"thl":253.0,"code":"9622"},{"shell":"Flex7","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.3,"ret":18.0,"thl":265.0,"code":"96A2"},{"shell":"Flex7","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":39.8,"ret":19.0,"thl":257.0,"code":"96B2"},{"shell":"Flex7","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":35.1,"ret":19.0,"thl":272.0,"code":"96I2"},{"shell":"Flex7","thermal":"MPG S000108003 Equinox 3L","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":36.9,"ret":19.0,"thl":250.0,"code":"96K2"},{"shell":"Flex7","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":35.7,"ret":18.0,"thl":252.0,"code":"96T2"},{"shell":"Flex7","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH\u00ae Prime Moisture Barrier","tpp":37.3,"ret":18.0,"thl":265.0,"code":"96W2"},{"shell":"PBI Max 6.0 LP","thermal":"Glide Ice 2-Layer","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":38.5,"ret":32.0,"thl":247.0,"code":"12BA"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"Glide Ice 2-Layer","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":37.8,"ret":31.0,"thl":263.0,"code":"16BA"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH® Innovate Moisture Barrier","tpp":35.6,"ret":34.0,"thl":274.0,"code":"16I4"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108001 CoreCXP 2L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":36.6,"ret":28.0,"thl":287.0,"code":"16IA"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108004 Equinox 2L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":36.7,"ret":30.0,"thl":291.0,"code":"16JA"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108003 Equinox 3L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":37.8,"ret":32.0,"thl":272.0,"code":"16KA"},{"shell":"Armor AP","thermal":"Glide Ice 2-Layer","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":37.6,"ret":33.0,"thl":238.0,"code":"17BA"},{"shell":"Armor AP","thermal":"MPG S000108001 CoreCXP 2L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":37.9,"ret":32.0,"thl":251.0,"code":"17IA"},{"shell":"Armor AP","thermal":"MPG S000108003 Equinox 3L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":38.9,"ret":33.0,"thl":243.0,"code":"17KA"},{"shell":"Armor AP","thermal":"Titanium SL2","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":40.5,"ret":34.0,"thl":229.0,"code":"17TA"},{"shell":"Armor AP","thermal":"Titanium with Nomex\u00ae Nano","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":37.1,"ret":31.0,"thl":264.0,"code":"17UA"},{"shell":"Agility","thermal":"MPG S000108001 CoreCXP 2L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":43.2,"ret":30.0,"thl":266.0,"code":"38IA"},{"shell":"Agility","thermal":"Titanium with Nomex\u00ae Nano","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":41.1,"ret":30.0,"thl":272.0,"code":"38UA"},{"shell":"Brigade 750","thermal":"MPG S000108001 CoreCXP 2L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":38.4,"ret":28.0,"thl":281.0,"code":"56IA"},{"shell":"PBI Max 7.0","thermal":"Glide Ice 2-Layer","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":40.4,"ret":32.0,"thl":247.0,"code":"62BA"},{"shell":"PBI Max 6.0","thermal":"Glide Ice 2-Layer","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":38.5,"ret":32.0,"thl":247.0,"code":"72BA"},{"shell":"Pioneer\u2122","thermal":"Glide Ice 2-Layer","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":40.1,"ret":30.0,"thl":267.0,"code":"75BA"},{"shell":"Pioneer\u2122","thermal":"MPG S000108001 CoreCXP 2L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":40.7,"ret":28.0,"thl":287.0,"code":"75IA"},{"shell":"Pioneer\u2122","thermal":"MPG S000108003 Equinox 3L","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":43.1,"ret":31.0,"thl":271.0,"code":"75KA"},{"shell":"Pioneer\u2122","thermal":"Titanium SL2","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":42.0,"ret":31.0,"thl":265.0,"code":"75TA"},{"shell":"Flex7","thermal":"Titanium SL2","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":41.4,"ret":31.0,"thl":256.0,"code":"96TA"},{"shell":"Flex7","thermal":"Titanium with Nomex\u00ae Nano","moisture":"MPG S000108100 Milliken Assure\u2122","tpp":42.4,"ret":29.0,"thl":278.0,"code":"96UA"},{"shell":"MPG S000107505 Horizon or MPG S000107515 Horizon","thermal":"MPG S000108003 Equinox 3L","moisture":"Stedair 3000","tpp":36.5,"ret":20.0,"thl":275.0,"code":"16KD"},{"shell":"Armor AP","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.4,"ret":21.0,"thl":231.0,"code":"17AD"},{"shell":"Armor AP","thermal":"Glide Ice 2-Layer","moisture":"Stedair 3000","tpp":35.2,"ret":22.0,"thl":248.0,"code":"17BD"},{"shell":"Armor AP","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 3000","tpp":35.0,"ret":21.0,"thl":244.0,"code":"17ID"},{"shell":"Armor AP","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":35.2,"ret":22.0,"thl":242.0,"code":"17TD"},{"shell":"Armor AP","thermal":"Glide Ice Pure","moisture":"Stedair 3000","tpp":40.0,"ret":26.0,"thl":213.0,"code":"17VD"},{"shell":"Armor AP","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.4,"ret":21.0,"thl":231.0,"code":"17WD"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.1,"ret":19.0,"thl":275.0,"code":"38AD"},{"shell":"Agility","thermal":"Glide Ice 2-Layer","moisture":"Stedair 3000","tpp":37.5,"ret":22.0,"thl":268.0,"code":"38BD"},{"shell":"Agility","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":36.3,"ret":22.0,"thl":265.0,"code":"38TD"},{"shell":"Agility","thermal":"Glide Ice Pure","moisture":"Stedair 3000","tpp":41.2,"ret":24.0,"thl":232.0,"code":"38VD"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.1,"ret":19.0,"thl":275.0,"code":"38WD"},{"shell":"Agility","thermal":"Quantum 3D SL2","moisture":"Stedair 3000","tpp":35.2,"ret":20.0,"thl":262.0,"code":"38ZD"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Q8","moisture":"Stedair 3000","tpp":36.9,"ret":23.0,"thl":233.0,"code":"482D"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.3,"ret":20.0,"thl":231.0,"code":"48AD"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Glide Ice 2-Layer","moisture":"Stedair 3000","tpp":39.3,"ret":22.0,"thl":260.0,"code":"48BD"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 3000","tpp":35.1,"ret":19.0,"thl":273.0,"code":"48ID"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":35.7,"ret":21.0,"thl":257.0,"code":"48TD"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.3,"ret":20.0,"thl":231.0,"code":"48WD"},{"shell":"PBI Peak5","thermal":"Q8","moisture":"Stedair 3000","tpp":35.6,"ret":24.0,"thl":223.0,"code":"512D"},{"shell":"PBI Peak5","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":35.2,"ret":22.0,"thl":276.0,"code":"51TD"},{"shell":"Brigade 750","thermal":"Q8","moisture":"Stedair 3000","tpp":37.2,"ret":23.0,"thl":243.0,"code":"562D"},{"shell":"Brigade 750","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":40.5,"ret":18.0,"thl":293.0,"code":"56AD"},{"shell":"Brigade 750","thermal":"Glide Ice 2-Layer","moisture":"Stedair 3000","tpp":37.9,"ret":19.0,"thl":284.0,"code":"56BD"},{"shell":"Brigade 750","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 3000","tpp":37.1,"ret":17.0,"thl":294.0,"code":"56ID"},{"shell":"Brigade 750","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":39.5,"ret":21.0,"thl":274.0,"code":"56TD"},{"shell":"Brigade 750","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":40.5,"ret":18.0,"thl":293.0,"code":"56WD"},{"shell":"PBI Max 7.0","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":37.6,"ret":22.0,"thl":225.0,"code":"62AD"},{"shell":"PBI Max 7.0","thermal":"Glide Ice 2-Layer","moisture":"Stedair 3000","tpp":37.3,"ret":24.0,"thl":237.0,"code":"62BD"},{"shell":"PBI Max 7.0","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":37.2,"ret":23.0,"thl":245.0,"code":"62TD"},{"shell":"PBI Max 7.0","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":37.6,"ret":22.0,"thl":225.0,"code":"62WD"},{"shell":"PBI Max 7.0","thermal":"Quantum 3D SL2","moisture":"Stedair 3000","tpp":37.5,"ret":23.0,"thl":210.0,"code":"62ZD"},{"shell":"Pioneer\u2122","thermal":"Q8","moisture":"Stedair 3000","tpp":35.6,"ret":22.0,"thl":247.0,"code":"752D"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.5,"ret":19.0,"thl":289.0,"code":"75AD"},{"shell":"Pioneer\u2122","thermal":"Glide Ice 2-Layer","moisture":"Stedair 3000","tpp":36.5,"ret":20.0,"thl":277.0,"code":"75BD"},{"shell":"Pioneer\u2122","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 3000","tpp":35.2,"ret":18.0,"thl":287.0,"code":"75ID"},{"shell":"Pioneer\u2122","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":36.0,"ret":21.0,"thl":273.0,"code":"75TD"},{"shell":"Pioneer\u2122","thermal":"Glide Ice Pure","moisture":"Stedair 3000","tpp":47.0,"ret":25.0,"thl":240.0,"code":"75VD"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.5,"ret":19.0,"thl":289.0,"code":"75WD"},{"shell":"Pioneer\u2122","thermal":"Quantum 3D SL2","moisture":"Stedair 3000","tpp":37.3,"ret":19.0,"thl":271.0,"code":"75ZD"},{"shell":"05WKRS7-60-AL8 / 05WKRS7-60-AL8-M","thermal":"Q8","moisture":"Stedair 3000","tpp":39.9,"ret":null,"thl":null,"code":"802D"},{"shell":"05WKRS7-60-AL8 / 05WKRS7-60-AL8-M","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 3000","tpp":38.9,"ret":null,"thl":null,"code":"80ID"},{"shell":"05WKRS7-60-AL8 / 05WKRS7-60-AL8-M","thermal":"Caldura SL2","moisture":"Stedair 3000","tpp":39.4,"ret":null,"thl":null,"code":"80QD"},{"shell":"05WKRS7-60-AL8 / 05WKRS7-60-AL8-M","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":39.7,"ret":null,"thl":null,"code":"80TD"},{"shell":"Advance","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":40.1,"ret":21.0,"thl":223.0,"code":"89AD"},{"shell":"Advance","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 3000","tpp":40.6,"ret":18.0,"thl":279.0,"code":"89ID"},{"shell":"Advance","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":39.8,"ret":23.0,"thl":243.0,"code":"89TD"},{"shell":"Advance","thermal":"Glide Ice Pure","moisture":"Stedair 3000","tpp":46.0,"ret":27.0,"thl":210.0,"code":"89VD"},{"shell":"Advance","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":40.1,"ret":21.0,"thl":223.0,"code":"89WD"},{"shell":"Flex7","thermal":"Q8","moisture":"Stedair 3000","tpp":38.0,"ret":24.0,"thl":227.0,"code":"962D"},{"shell":"Flex7","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.0,"ret":18.0,"thl":272.0,"code":"96AD"},{"shell":"Flex7","thermal":"Glide Ice 2-Layer","moisture":"Stedair 3000","tpp":37.2,"ret":22.0,"thl":264.0,"code":"96BD"},{"shell":"Flex7","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 3000","tpp":36.0,"ret":19.0,"thl":275.0,"code":"96ID"},{"shell":"Flex7","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":35.4,"ret":21.0,"thl":270.0,"code":"96TD"},{"shell":"Flex7","thermal":"Defender M SL2","moisture":"Stedair 3000","tpp":36.0,"ret":18.0,"thl":272.0,"code":"96WD"},{"shell":"Flex7","thermal":"Quantum 3D SL2","moisture":"Stedair 3000","tpp":41.8,"ret":22.0,"thl":242.0,"code":"96ZD"},{"shell":"PBI Max 6.0 LP","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":36.7,"ret":23.0,"thl":261.0,"code":"12BG"},{"shell":"PBI Max 6.0 LP","thermal":"Glide Ice Pure","moisture":"Stedair 4000","tpp":44.5,"ret":26.0,"thl":215.0,"code":"12VG"},{"shell":"Armor AP","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":35.4,"ret":21.0,"thl":233.0,"code":"17AG"},{"shell":"Armor AP","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":35.3,"ret":21.0,"thl":269.0,"code":"17BG"},{"shell":"Armor AP","thermal":"Glide Ice Pure","moisture":"Stedair 4000","tpp":40.2,"ret":26.0,"thl":231.0,"code":"17VG"},{"shell":"Armor AP","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":35.4,"ret":21.0,"thl":233.0,"code":"17WG"},{"shell":"Agility","thermal":"Q8","moisture":"Stedair 4000","tpp":38.2,"ret":21.0,"thl":253.0,"code":"382G"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":37.3,"ret":22.0,"thl":221.0,"code":"38A7"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":37.5,"ret":19.0,"thl":288.0,"code":"38AG"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"Stedair Gold","tpp":35.3,"ret":19.0,"thl":289.0,"code":"38AN"},{"shell":"Agility","thermal":"Glide Ice 2-Layer","moisture":"MPG S000108100 Milliken Assure™","tpp":41.2,"ret":34.0,"thl":262.0,"code":"38BA"},{"shell":"Agility","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":37.6,"ret":20.0,"thl":293.0,"code":"38BG"},{"shell":"Agility","thermal":"Glide Ice with Nomex\u00ae Nano","moisture":"Stedair 4000","tpp":35.6,"ret":19.0,"thl":305.0,"code":"38PG"},{"shell":"Agility","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":37.4,"ret":20.0,"thl":288.0,"code":"38TG"},{"shell":"Agility","thermal":"Titanium with Nomex\u00ae Nano","moisture":"Stedair 4000","tpp":35.2,"ret":19.0,"thl":312.0,"code":"38UG"},{"shell":"Agility","thermal":"Glide Ice Pure","moisture":"Stedair 4000","tpp":42.4,"ret":23.0,"thl":249.0,"code":"38VG"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":37.5,"ret":19.0,"thl":288.0,"code":"38WG"},{"shell":"Agility","thermal":"Quantum 3D SL2","moisture":"Stedair 4000","tpp":39.1,"ret":20.0,"thl":274.0,"code":"38ZG"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Q8","moisture":"Stedair 4000","tpp":35.7,"ret":22.0,"thl":242.0,"code":"482G"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":36.4,"ret":21.0,"thl":216.0,"code":"48AG"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":38.8,"ret":21.0,"thl":279.0,"code":"48BG"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Glide Ice with Nomex\u00ae Nano","moisture":"Stedair 4000","tpp":35.3,"ret":19.0,"thl":296.0,"code":"48PG"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":35.3,"ret":20.0,"thl":282.0,"code":"48TG"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":36.4,"ret":21.0,"thl":216.0,"code":"48WG"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Quantum 3D SL2","moisture":"Stedair 4000","tpp":39.2,"ret":20.0,"thl":264.0,"code":"48ZG"},{"shell":"PBI Peak5","thermal":"Q8","moisture":"Stedair 4000","tpp":35.7,"ret":25.0,"thl":242.0,"code":"512G"},{"shell":"PBI Peak5","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":35.3,"ret":19.0,"thl":246.0,"code":"51AG"},{"shell":"PBI Peak5","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":36.7,"ret":20.0,"thl":289.0,"code":"51BG"},{"shell":"PBI Peak5","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":35.3,"ret":20.0,"thl":276.0,"code":"51TG"},{"shell":"PBI Peak5","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":35.3,"ret":19.0,"thl":246.0,"code":"51WG"},{"shell":"PBI Peak5","thermal":"Quantum 3D SL2","moisture":"Stedair 4000","tpp":35.5,"ret":20.0,"thl":272.0,"code":"51ZG"},{"shell":"Brigade 750","thermal":"Q8","moisture":"Stedair 4000","tpp":35.3,"ret":22.0,"thl":262.0,"code":"562G"},{"shell":"Brigade 750","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":35.5,"ret":18.0,"thl":309.0,"code":"56TG"},{"shell":"PBI Max 7.0","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":40.9,"ret":20.0,"thl":230.0,"code":"62AG"},{"shell":"PBI Max 7.0","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":39.2,"ret":21.0,"thl":270.0,"code":"62BG"},{"shell":"PBI Max 7.0","thermal":"Glide Ice with PBI G2","moisture":"Stedair 4000","tpp":36.7,"ret":24.0,"thl":245.0,"code":"62HG"},{"shell":"PBI Max 7.0","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 4000","tpp":36.9,"ret":21.0,"thl":276.0,"code":"62IG"},{"shell":"PBI Max 7.0","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":36.3,"ret":21.0,"thl":262.0,"code":"62TG"},{"shell":"PBI Max 7.0","thermal":"Titanium with Nomex\u00ae Nano","moisture":"Stedair 4000","tpp":35.0,"ret":20.0,"thl":277.0,"code":"62UG"},{"shell":"PBI Max 7.0","thermal":"Glide Ice Pure","moisture":"Stedair 4000","tpp":40.7,"ret":25.0,"thl":232.0,"code":"62VG"},{"shell":"PBI Max 7.0","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":40.9,"ret":20.0,"thl":230.0,"code":"62WG"},{"shell":"PBI Max 7.0","thermal":"Quantum 3D SL2","moisture":"Stedair 4000","tpp":36.1,"ret":23.0,"thl":246.0,"code":"62ZG"},{"shell":"PBI Max 6.0","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":36.7,"ret":23.0,"thl":261.0,"code":"72BG"},{"shell":"PBI Max 6.0","thermal":"Glide Ice Pure","moisture":"Stedair 4000","tpp":44.5,"ret":26.0,"thl":215.0,"code":"72VG"},{"shell":"Pioneer\u2122","thermal":"Q8","moisture":"Stedair 4000","tpp":39.8,"ret":22.0,"thl":258.0,"code":"752G"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":40.1,"ret":18.0,"thl":296.0,"code":"75AG"},{"shell":"Pioneer\u2122","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":37.8,"ret":19.0,"thl":299.0,"code":"75BG"},{"shell":"Pioneer\u2122","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 4000","tpp":35.9,"ret":18.0,"thl":301.0,"code":"75IG"},{"shell":"Pioneer\u2122","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":36.0,"ret":19.0,"thl":294.0,"code":"75TG"},{"shell":"Pioneer\u2122","thermal":"Glide Ice Pure","moisture":"Stedair 4000","tpp":44.0,"ret":24.0,"thl":254.0,"code":"75VG"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":40.1,"ret":18.0,"thl":296.0,"code":"75WG"},{"shell":"Pioneer\u2122","thermal":"Quantum 3D SL2","moisture":"Stedair 4000","tpp":39.3,"ret":20.0,"thl":271.0,"code":"75ZG"},{"shell":"Advance","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":38.5,"ret":20.0,"thl":229.0,"code":"89AG"},{"shell":"Advance","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":37.8,"ret":20.0,"thl":265.0,"code":"89BG"},{"shell":"Advance","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 4000","tpp":37.1,"ret":20.0,"thl":273.0,"code":"89IG"},{"shell":"Advance","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":37.7,"ret":21.0,"thl":257.0,"code":"89TG"},{"shell":"Advance","thermal":"Glide Ice Pure","moisture":"Stedair 4000","tpp":44.4,"ret":24.0,"thl":231.0,"code":"89VG"},{"shell":"Advance","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":38.5,"ret":20.0,"thl":229.0,"code":"89WG"},{"shell":"Flex7","thermal":"Q8","moisture":"Stedair 4000","tpp":39.5,"ret":22.0,"thl":249.0,"code":"962G"},{"shell":"Flex7","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":37.5,"ret":19.0,"thl":239.0,"code":"96AG"},{"shell":"Flex7","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":39.0,"ret":20.0,"thl":286.0,"code":"96BG"},{"shell":"Flex7","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 4000","tpp":35.9,"ret":17.0,"thl":288.0,"code":"96IG"},{"shell":"Flex7","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":39.5,"ret":20.0,"thl":283.0,"code":"96TG"},{"shell":"Flex7","thermal":"Titanium with Nomex\u00ae Nano","moisture":"Stedair 4000","tpp":35.1,"ret":19.0,"thl":305.0,"code":"96UG"},{"shell":"Flex7","thermal":"Defender M SL2","moisture":"Stedair 4000","tpp":37.5,"ret":19.0,"thl":239.0,"code":"96WG"},{"shell":"Flex7","thermal":"Quantum 3D SL2","moisture":"Stedair 4000","tpp":39.4,"ret":20.0,"thl":261.0,"code":"96ZG"},{"shell":"PBI Max 6.0 LP","thermal":"Glide Ice with PBI G2","moisture":"Stedair Gold","tpp":35.2,"ret":24.0,"thl":236.0,"code":"12HN"},{"shell":"Armor AP","thermal":"Glide Ice 2-Layer","moisture":"Stedair Gold","tpp":35.1,"ret":22.0,"thl":265.0,"code":"17BN"},{"shell":"Armor AP","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH® Prime Moisture Barrier","tpp":35.9,"ret":20.0,"thl":248.0,"code":"17I2"},{"shell":"Armor AP","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH® Innovate Moisture Barrier","tpp":35.6,"ret":38.0,"thl":238.0,"code":"17T4"},{"shell":"Armor AP","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":40.2,"ret":26.0,"thl":215.0,"code":"17V7"},{"shell":"Armor AP","thermal":"Glide Ice Pure","moisture":"Stedair Gold","tpp":38.0,"ret":26.0,"thl":223.0,"code":"17VN"},{"shell":"Agility","thermal":"Glide Ice 2-Layer","moisture":"Stedair Gold","tpp":35.8,"ret":21.0,"thl":300.0,"code":"38BN"},{"shell":"Agility","thermal":"Titanium SL2","moisture":"MPG S000108100 Milliken Assure™","tpp":40.6,"ret":32.0,"thl":256.0,"code":"38TA"},{"shell":"Agility","thermal":"Titanium SL2","moisture":"Stedair Gold","tpp":35.9,"ret":20.0,"thl":292.0,"code":"38TN"},{"shell":"Agility","thermal":"Titanium with Nomex® Nano","moisture":"GORE-TEX CROSSTECH® Prime Moisture Barrier","tpp":35.0,"ret":18.0,"thl":281.0,"code":"38U2"},{"shell":"Agility","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":41.6,"ret":24.0,"thl":210.0,"code":"38V7"},{"shell":"Agility","thermal":"Glide Ice Pure","moisture":"Stedair Gold","tpp":38.7,"ret":23.0,"thl":256.0,"code":"38VN"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":37.3,"ret":22.0,"thl":221.0,"code":"38W7"},{"shell":"Agility","thermal":"Defender M SL2","moisture":"Stedair Gold","tpp":35.3,"ret":19.0,"thl":289.0,"code":"38WN"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Defender M SL2","moisture":"Stedair Gold","tpp":35.2,"ret":20.0,"thl":277.0,"code":"48AN"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Glide Ice 2-Layer","moisture":"Stedair Gold","tpp":35.5,"ret":22.0,"thl":281.0,"code":"48BN"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Glide Ice with PBI G2","moisture":"Stedair Gold","tpp":35.4,"ret":22.0,"thl":262.0,"code":"48HN"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":44.6,"ret":25.0,"thl":220.0,"code":"48V7"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Defender M SL2","moisture":"Stedair Gold","tpp":35.2,"ret":20.0,"thl":277.0,"code":"48WN"},{"shell":"Gemini or Gemini XT or PBI XT","thermal":"Quantum 3D SL2","moisture":"Stedair Gold","tpp":35.0,"ret":23.0,"thl":256.0,"code":"48ZN"},{"shell":"PBI Max 7.0","thermal":"Glide Ice 2-Layer","moisture":"Stedair Gold","tpp":35.1,"ret":22.0,"thl":264.0,"code":"62BN"},{"shell":"PBI Max 7.0","thermal":"Glide Ice with PBI G2","moisture":"Stedair Gold","tpp":35.8,"ret":21.0,"thl":265.0,"code":"62HN"},{"shell":"PBI Max 7.0","thermal":"Glide Ice with Nomex® Nano","moisture":"Stedair 4000","tpp":35.0,"ret":20.0,"thl":279.0,"code":"62PG"},{"shell":"PBI Max 7.0","thermal":"Titanium SL2","moisture":"GORE-TEX CROSSTECH® Innovate Moisture Barrier","tpp":36.9,"ret":38.0,"thl":246.0,"code":"62T4"},{"shell":"PBI Max 7.0","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":42.4,"ret":25.0,"thl":229.0,"code":"62V7"},{"shell":"PBI Max 7.0","thermal":"Quantum 3D SL2","moisture":"Stedair Gold","tpp":36.1,"ret":24.0,"thl":237.0,"code":"62ZN"},{"shell":"PBI Max 6.0","thermal":"Glide Ice with PBI G2","moisture":"Stedair Gold","tpp":35.2,"ret":24.0,"thl":236.0,"code":"72HN"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"Stedair Gold","tpp":36.5,"ret":16.0,"thl":295.0,"code":"75AN"},{"shell":"Pioneer™","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":37.2,"ret":20.0,"thl":280.0,"code":"75B7"},{"shell":"Pioneer\u2122","thermal":"Glide Ice 2-Layer","moisture":"Stedair Gold","tpp":35.9,"ret":19.0,"thl":303.0,"code":"75BN"},{"shell":"Pioneer\u2122","thermal":"Titanium SL2","moisture":"Stedair Gold","tpp":35.0,"ret":20.0,"thl":289.0,"code":"75TN"},{"shell":"Pioneer™","thermal":"Glide Ice Pure","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":44.5,"ret":24.0,"thl":241.0,"code":"75V7"},{"shell":"Pioneer\u2122","thermal":"Glide Ice Pure","moisture":"Stedair Gold","tpp":41.1,"ret":23.0,"thl":256.0,"code":"75VN"},{"shell":"Pioneer\u2122","thermal":"Defender M SL2","moisture":"Stedair Gold","tpp":36.5,"ret":16.0,"thl":295.0,"code":"75WN"},{"shell":"Advance","thermal":"Glide Ice 2-Layer","moisture":"Stedair Gold","tpp":35.6,"ret":20.0,"thl":270.0,"code":"89BN"},{"shell":"Flex7","thermal":"Defender M SL2","moisture":"Stedair Gold","tpp":35.2,"ret":20.0,"thl":289.0,"code":"96AN"},{"shell":"Flex7","thermal":"Glide Ice 2-Layer","moisture":"GORE-TEX CROSSTECH® Endure Moisture Barrier","tpp":40.6,"ret":21.0,"thl":259.0,"code":"96B7"},{"shell":"Flex7","thermal":"Glide Ice 2-Layer","moisture":"Stedair Gold","tpp":35.0,"ret":20.0,"thl":295.0,"code":"96BN"},{"shell":"Flex7","thermal":"Glide Ice with PBI G2","moisture":"Stedair Gold","tpp":37.9,"ret":22.0,"thl":268.0,"code":"96HN"},{"shell":"Flex7","thermal":"Glide Ice with Nomex® Nano","moisture":"Stedair 4000","tpp":38.6,"ret":21.0,"thl":287.0,"code":"96PG"},{"shell":"Flex7","thermal":"Defender M SL2","moisture":"Stedair Gold","tpp":35.2,"ret":20.0,"thl":289.0,"code":"96WN"},{"shell":"Flex7","thermal":"Quantum 3D SL2","moisture":"Stedair Gold","tpp":35.6,"ret":20.0,"thl":271.0,"code":"96ZN"},{"shell":"Advance 220","thermal":"Glide Ice 2-Layer","moisture":"Stedair 4000","tpp":37.3,"ret":26.0,"thl":277.0,"code":"14BG"},{"shell":"Advance 220","thermal":"MPG S000108001 CoreCXP 2L","moisture":"GORE-TEX CROSSTECH® Prime Moisture Barrier","tpp":38.0,"ret":29.0,"thl":250.0,"code":"14I2"},{"shell":"Advance 220","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 3000","tpp":39.1,"ret":20.0,"thl":266.0,"code":"14ID"},{"shell":"Advance 220","thermal":"MPG S000108001 CoreCXP 2L","moisture":"Stedair 4000","tpp":39.6,"ret":23.0,"thl":254.0,"code":"14IG"},{"shell":"Advance 220","thermal":"Titanium SL2","moisture":"Stedair 3000","tpp":38.3,"ret":19.0,"thl":292.0,"code":"14TD"},{"shell":"Advance 220","thermal":"Titanium SL2","moisture":"Stedair 4000","tpp":40.6,"ret":23.0,"thl":267.0,"code":"14TG"}];
+// Composite data is no longer stored in this file. It loads from the database after a licensed
+// user signs in (see the accounts script at the end of this file).
+var DATA = [];
 
 // ── Rating functions ──────────────────────────────────────────────────────────
 function tppRating(v) {
@@ -1095,6 +1184,585 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+</script>
+<!-- ── Sign-in, license and admin screens ─────────────────────────────────── -->
+<div id="gate" role="dialog" aria-modal="true" aria-label="Sign in">
+  <div class="gate-card">
+    <div class="gate-brand">
+      <h2>MP Composite Crafter</h2>
+      <p>Licensed access</p>
+    </div>
+    <div id="gate-body"><p class="gate-help">Loading&hellip;</p></div>
+  </div>
+</div>
+<div id="acct-menu" class="acct-menu hidden" role="menu"></div>
+<div id="admin" class="hidden" aria-label="Manage licenses">
+  <div class="adm">
+    <div class="adm-top">
+      <h2>Licenses</h2>
+      <button class="acct-btn" type="button" onclick="MPCC.closeAdmin()">Done</button>
+    </div>
+    <div class="card">
+      <h3>Add a licensed user</h3>
+      <form id="adm-add" onsubmit="MPCC.addUser(event)">
+        <div class="field"><label for="add-email">Email</label><input id="add-email" type="email" required autocomplete="off"></div>
+        <div class="grid2">
+          <div class="field"><label for="add-name">Name</label><input id="add-name" type="text" autocomplete="off"></div>
+          <div class="field"><label for="add-company">Department or company</label><input id="add-company" type="text" autocomplete="off"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="add-end">License ends (optional)</label><input id="add-end" type="date"></div>
+          <div class="field"><label for="add-devices">Devices allowed</label><input id="add-devices" type="number" min="1" max="10" value="2"></div>
+        </div>
+        <div class="field"><label for="add-notes">Notes (only you see these)</label><input id="add-notes" type="text" autocomplete="off"></div>
+        <button class="btn-main" id="add-btn" type="submit">Send invite</button>
+        <div id="add-msg" class="gate-msg"></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3 id="adm-count">Licensed users</h3>
+      <input id="adm-search" class="adm-search" type="text" placeholder="Search name, email or company" oninput="MPCC.renderLicenses()">
+      <div id="adm-list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"
+        integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"
+        crossorigin="anonymous"></script>
+<script>
+// ── MP Composite Crafter accounts ──────────────────────────────────────────
+// Composite data lives in Supabase and only loads for a signed-in user who has
+// an active license, has passed the authenticator (MFA) check and is on one of
+// the devices their license allows. Paste the project's URL and publishable
+// (anon) key below. Both are meant to be public; the database rules do the locking.
+var MPCC_CONFIG = {
+  url: 'PASTE_SUPABASE_PROJECT_URL',
+  key: 'PASTE_SUPABASE_PUBLISHABLE_KEY',
+  offlineDays: 7,        // how long the app keeps working with no internet between license checks
+  recheckMinutes: 30     // re-check the license when the app comes back to the screen after this long
+};
+
+var MPCC = (function () {
+  var CACHE_KEY = 'mpcc-data-v1';
+  var DEVICE_KEY = 'mpcc-device-id';
+  var APP_URL = location.origin + location.pathname.replace(/index\.html$/, '');
+  var startHash = location.hash || '';
+  var linkType = (startHash.match(/[#&]type=([a-z_]+)/) || [])[1] || '';
+  var linkError = decodeURIComponent(((startHash.match(/[#&]error_description=([^&]+)/) || [])[1] || '').replace(/\+/g, ' '));
+  var sb = null, me = null, lic = null, lastCheck = 0, admLicenses = [], admDevices = [], openEdit = {}, openDevs = {};
+
+  // ── small helpers ──
+  function $(id) { return document.getElementById(id); }
+  function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function configured() { return /^https:\/\//.test(MPCC_CONFIG.url) && MPCC_CONFIG.key.indexOf('PASTE_') !== 0; }
+  function withTimeout(p, ms) {
+    return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]);
+  }
+  function isNetErr(e) {
+    var m = String((e && (e.message || e.name)) || e || '');
+    return /timeout|fetch|network|load failed|offline/i.test(m);
+  }
+  function toast(msg) {
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000);
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  function ago(iso) {
+    if (!iso) return 'never';
+    var m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (m < 2) return 'just now';
+    if (m < 60) return m + ' min ago';
+    if (m < 1440) return Math.round(m / 60) + ' hr ago';
+    return Math.round(m / 1440) + ' days ago';
+  }
+  function deviceId() {
+    var id = localStorage.getItem(DEVICE_KEY);
+    if (!id || id.length < 16) {
+      if (window.crypto && crypto.randomUUID) id = crypto.randomUUID();
+      else { var a = new Uint8Array(16); crypto.getRandomValues(a); id = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  }
+  function deviceLabel() {
+    var ua = navigator.userAgent, b = 'Browser', o = 'device';
+    if (/SamsungBrowser/.test(ua)) b = 'Samsung Internet';
+    else if (/Edg\//.test(ua)) b = 'Edge';
+    else if (/Firefox\//.test(ua)) b = 'Firefox';
+    else if (/Chrome\//.test(ua)) b = 'Chrome';
+    else if (/Safari\//.test(ua)) b = 'Safari';
+    if (/Android/.test(ua)) o = 'Android';
+    else if (/iPhone/.test(ua)) o = 'iPhone';
+    else if (/iPad/.test(ua)) o = 'iPad';
+    else if (/Windows/.test(ua)) o = 'Windows';
+    else if (/Mac OS X/.test(ua)) o = 'Mac';
+    else if (/CrOS/.test(ua)) o = 'Chromebook';
+    else if (/Linux/.test(ua)) o = 'Linux';
+    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ? ' (installed app)' : '';
+    return b + ' on ' + o + app;
+  }
+
+  // ── offline copy of the data, for a licensed device ──
+  function readCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; } }
+  function writeCache(rows, uid) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), uid: uid, rows: rows, lic: lic })); } catch (e) {} }
+  function clearCache() { localStorage.removeItem(CACHE_KEY); }
+  function storedUserId() {
+    try {
+      var s = JSON.parse(localStorage.getItem('mpcc-auth') || 'null');
+      return s && s.user && s.user.id;
+    } catch (e) { return null; }
+  }
+  function cacheUsable(c) {
+    return c && c.rows && c.rows.length && c.uid && c.uid === storedUserId() &&
+      (Date.now() - c.at) < MPCC_CONFIG.offlineDays * 86400000 &&
+      !(c.lic && c.lic.expires_at && new Date(c.lic.expires_at) <= new Date());
+  }
+
+  // ── hand the data to the app ──
+  function startApp(rows, offline) {
+    DATA = rows.map(function (r) {
+      return { shell: r.shell, thermal: r.thermal, moisture: r.moisture,
+               tpp: r.tpp == null ? null : Number(r.tpp), ret: r.ret == null ? null : Number(r.ret),
+               thl: r.thl == null ? null : Number(r.thl), code: r.code };
+    });
+    var cnt = $('hdr-count'); if (cnt) cnt.textContent = DATA.length;
+    try { clearDropdown(); clearCode(); clearRange(); } catch (e) { console.warn(e); }
+    try { cmpRepopulate(1); cmpRepopulate(2); cmpRepopulate(3); } catch (e) { console.warn(e); }
+    try { repopulateSelects(); } catch (e) {}
+    $('gate').classList.add('hidden');
+    $('acct-btn').classList.remove('hidden');
+    if (offline) toast('Offline: using the copy saved on this device.');
+  }
+  function stopApp() {
+    DATA = [];
+    try { clearDropdown(); clearCode(); clearRange(); cmpRepopulate(1); cmpRepopulate(2); cmpRepopulate(3); } catch (e) {}
+    $('acct-btn').classList.add('hidden');
+    $('acct-menu').classList.add('hidden');
+    $('admin').classList.add('hidden');
+  }
+
+  // ── screens ──
+  function show(html) {
+    stopApp();
+    $('gate').classList.remove('hidden');
+    $('gate-body').innerHTML = html;
+    var f = $('gate-body').querySelector('input'); if (f) setTimeout(function () { f.focus(); }, 50);
+  }
+  function msg(text, ok) { var m = $('gate-msg'); if (m) { m.className = 'gate-msg ' + (ok ? 'ok' : 'err'); m.textContent = text || ''; } }
+  function busy(on) { var b = $('gate-go'); if (b) b.disabled = !!on; }
+
+  function screenSignIn(note) {
+    show('<h3>Sign in</h3>'
+      + '<p class="gate-help">Use the email your license was sent to.</p>'
+      + '<form onsubmit="MPCC.doSignIn(event)">'
+      + '<div class="field"><label for="g-email">Email</label><input id="g-email" type="email" autocomplete="username" required></div>'
+      + '<div class="field"><label for="g-pass">Password</label><input id="g-pass" type="password" autocomplete="current-password" required></div>'
+      + '<button class="btn-main" id="gate-go" type="submit">Sign in</button></form>'
+      + '<button class="btn-link" type="button" onclick="MPCC.screenForgot()">Forgot password?</button>'
+      + '<div id="gate-msg" class="gate-msg"></div>');
+    if (note) msg(note.text, note.ok);
+  }
+  function screenForgot() {
+    show('<h3>Reset your password</h3>'
+      + '<p class="gate-help">We\'ll email you a link to set a new password.</p>'
+      + '<form onsubmit="MPCC.doForgot(event)">'
+      + '<div class="field"><label for="g-email">Email</label><input id="g-email" type="email" autocomplete="username" required></div>'
+      + '<button class="btn-main" id="gate-go" type="submit">Email me a link</button></form>'
+      + '<button class="btn-link" type="button" onclick="MPCC.screenSignIn()">Back to sign in</button>'
+      + '<div id="gate-msg" class="gate-msg"></div>');
+  }
+  function screenSetPassword(isInvite) {
+    show('<h3>' + (isInvite ? 'Welcome! Create your password' : 'Set a new password') + '</h3>'
+      + '<p class="gate-help">At least 10 characters.' + (isInvite ? ' Next you\'ll link an authenticator app to your account.' : '') + '</p>'
+      + '<form onsubmit="MPCC.doSetPassword(event)">'
+      + '<div class="field"><label for="g-pass">New password</label><input id="g-pass" type="password" autocomplete="new-password" minlength="10" required></div>'
+      + '<div class="field"><label for="g-pass2">Type it again</label><input id="g-pass2" type="password" autocomplete="new-password" minlength="10" required></div>'
+      + '<button class="btn-main" id="gate-go" type="submit">Save password</button></form>'
+      + '<div id="gate-msg" class="gate-msg"></div>');
+  }
+  function screenChallenge(then) {
+    MPCC._afterMfa = then || null;
+    show('<h3>Enter your authenticator code</h3>'
+      + '<p class="gate-help">Open your authenticator app and type the 6-digit code for MP Composite Crafter.</p>'
+      + '<form onsubmit="MPCC.doChallenge(event)">'
+      + '<div class="field"><input id="g-code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div>'
+      + '<button class="btn-main" id="gate-go" type="submit">Verify</button></form>'
+      + '<p class="gate-help" style="margin-top:12px">New phone or lost your authenticator? Contact Steve Smith at 407-232-4493 to reset it.</p>'
+      + '<button class="btn-link" type="button" onclick="MPCC.signOut()">Sign out</button>'
+      + '<div id="gate-msg" class="gate-msg"></div>');
+  }
+  function screenEnroll() {
+    show('<h3>Set up your authenticator</h3>'
+      + '<p class="gate-help">Your license needs a code from an authenticator app each time you sign in on a device. This keeps it working only for you.</p>'
+      + '<div id="enroll-box"><p class="gate-help">Preparing your code&hellip;</p></div>'
+      + '<div id="gate-msg" class="gate-msg"></div>'
+      + '<button class="btn-link" type="button" onclick="MPCC.signOut()">Sign out</button>');
+    enrollStart();
+  }
+  function screenBlocked(title, text) {
+    show('<h3>' + h(title) + '</h3><p class="gate-help">' + h(text) + '</p>'
+      + '<p class="gate-help">Questions about your license? Contact Steve Smith at 407-232-4493 or Steve@horizonturnout.com.</p>'
+      + '<button class="btn-main" type="button" onclick="MPCC.signOut()">Sign out</button>');
+  }
+  function screenOffline() {
+    show('<h3>Connect to the internet</h3>'
+      + '<p class="gate-help">The app needs to check your license. Connect to Wi-Fi or data and try again.</p>'
+      + '<button class="btn-main" type="button" onclick="MPCC.boot()">Try again</button>');
+  }
+  function screenNotReady() {
+    show('<h3>Almost ready</h3><p class="gate-help">Licensed sign-in for the Composite Crafter is being set up. Please check back soon.</p>');
+  }
+
+  // ── flow ──
+  async function boot() {
+    if (!configured() || !window.supabase) {
+      // Not set up yet, or the sign-in library didn't load (no internet on first open).
+      var c0 = readCache();
+      if (!configured()) return screenNotReady();
+      return cacheUsable(c0) ? startApp(c0.rows, true) : screenOffline();
+    }
+    if (!sb) {
+      sb = supabase.createClient(MPCC_CONFIG.url, MPCC_CONFIG.key, {
+        auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true,
+                autoRefreshToken: true, storageKey: 'mpcc-auth' }
+      });
+      sb.auth.onAuthStateChange(function (event) {
+        if (event === 'PASSWORD_RECOVERY') { linkType = 'recovery'; }
+        if (event === 'SIGNED_OUT') { me = null; lic = null; clearCache(); }
+      });
+    }
+    if (linkError) { var le = linkError; linkError = ''; history.replaceState(null, '', APP_URL);
+      return screenSignIn({ text: 'That link didn\'t work (' + le + '). Ask for a new invite or use Forgot password.' }); }
+
+    var cache = readCache();
+    if (navigator.onLine === false) return cacheUsable(cache) ? startApp(cache.rows, true) : screenOffline();
+
+    var sess;
+    try { sess = (await withTimeout(sb.auth.getSession(), 10000)).data.session; }
+    catch (e) { return cacheUsable(cache) ? startApp(cache.rows, true) : screenOffline(); }
+    if (location.hash && /access_token|type=/.test(location.hash)) history.replaceState(null, '', APP_URL);
+    if (!sess) return screenSignIn();
+    me = sess.user;
+    if (linkType === 'invite' || linkType === 'recovery') {
+      // Someone who already has an authenticator must use it before changing the password.
+      var a = (await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data || {};
+      var isInvite = linkType === 'invite';
+      if (a.nextLevel === 'aal2' && a.currentLevel !== 'aal2') return screenChallenge(function () { screenSetPassword(isInvite); });
+      return screenSetPassword(isInvite);
+    }
+    return afterPassword();
+  }
+
+  async function afterPassword() {
+    var r = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (r.error) return screenSignIn({ text: r.error.message });
+    var a = r.data;
+    if (a.currentLevel === 'aal2') return checkIn();
+    if (a.nextLevel === 'aal2') return screenChallenge();
+    return screenEnroll();
+  }
+
+  async function checkIn() {
+    var cache = readCache();
+    var res;
+    try { res = await withTimeout(sb.rpc('register_device', { p_device_id: deviceId(), p_label: deviceLabel() }), 12000); }
+    catch (e) { return cacheUsable(cache) ? startApp(cache.rows, true) : screenOffline(); }
+    if (res.error) {
+      if (isNetErr(res.error)) return cacheUsable(cache) ? startApp(cache.rows, true) : screenOffline();
+      return screenBlocked('Something went wrong', res.error.message || 'Please try again.');
+    }
+    var r = res.data || {};
+    if (!r.ok) {
+      clearCache();
+      switch (r.reason) {
+        case 'device_signed_out':
+          await sb.auth.signOut({ scope: 'local' });
+          return screenSignIn({ text: r.by === 'admin'
+            ? 'This device was signed out of your license. Sign in again to use it.'
+            : 'This device was signed out because your license was used on another device. Sign in again to use it here.' });
+        case 'expired': return screenBlocked('Your license has ended', 'It ended on ' + fmtDate(r.expires_at) + '.');
+        case 'inactive': return screenBlocked('Your license is turned off', 'This account no longer has access.');
+        case 'no_license': return screenBlocked('No license on this account', 'This email doesn\'t have a Composite Crafter license.');
+        case 'mfa_required': return afterPassword();
+        default: return screenSignIn({ text: 'Please sign in again.' });
+      }
+    }
+    lic = { expires_at: r.expires_at, is_admin: !!r.is_admin, full_name: r.full_name };
+    lastCheck = Date.now();
+    if (r.new_device) {
+      sb.functions.invoke('mpcc-admin', { body: { action: 'device-alert' } }).catch(function () {});
+    }
+    var q = await sb.from('composites').select('code,shell,thermal,moisture,tpp,ret,thl').order('sort_order');
+    if (q.error) {
+      if (isNetErr(q.error) && cacheUsable(cache)) return startApp(cache.rows, true);
+      return screenBlocked('Couldn\'t load the composites', q.error.message || 'Please try again.');
+    }
+    writeCache(q.data, me && me.id);
+    startApp(q.data, false);
+    if (r.signed_out_devices && r.signed_out_devices.length) {
+      toast('Your license allows a limited number of devices, so ' + r.signed_out_devices.join(', ') + ' was signed out.');
+    }
+  }
+
+  // ── actions ──
+  async function doSignIn(ev) {
+    ev.preventDefault(); busy(true); msg('');
+    var r = await sb.auth.signInWithPassword({ email: $('g-email').value.trim(), password: $('g-pass').value });
+    busy(false);
+    if (r.error) return msg(/invalid/i.test(r.error.message) ? 'Email or password is wrong.' : r.error.message);
+    me = r.data.user; linkType = '';
+    afterPassword();
+  }
+  async function doForgot(ev) {
+    ev.preventDefault(); busy(true);
+    var r = await sb.auth.resetPasswordForEmail($('g-email').value.trim(), { redirectTo: APP_URL });
+    busy(false);
+    if (r.error) return msg(r.error.message);
+    msg('If that email has a license, a reset link is on its way. Open it on this device.', true);
+  }
+  async function doSetPassword(ev) {
+    ev.preventDefault();
+    var p1 = $('g-pass').value, p2 = $('g-pass2').value;
+    if (p1.length < 10) return msg('Use at least 10 characters.');
+    if (p1 !== p2) return msg('The two passwords don\'t match.');
+    busy(true);
+    var r = await sb.auth.updateUser({ password: p1 });
+    busy(false);
+    if (r.error) return msg(r.error.message);
+    linkType = '';
+    afterPassword();
+  }
+  async function enrollStart() {
+    var box = $('enroll-box');
+    try {
+      var lf = await sb.auth.mfa.listFactors();
+      var all = (lf.data && lf.data.all) || [];
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].status !== 'verified') await sb.auth.mfa.unenroll({ factorId: all[i].id });
+      }
+      var r = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Authenticator ' + new Date().toISOString().slice(0, 16) });
+      if (r.error) throw r.error;
+      MPCC._factorId = r.data.id;
+      box.innerHTML = '<ol class="gate-steps">'
+        + '<li>Install Google Authenticator or Microsoft Authenticator on your phone.</li>'
+        + '<li>Scan this code with it. On this same phone, tap <b>Open in authenticator</b> or type the key instead.</li>'
+        + '<li>Enter the 6-digit code it shows.</li></ol>'
+        + '<div class="qr-box"><img alt="Authenticator QR code" src="' + h(r.data.totp.qr_code) + '"></div>'
+        + '<a class="btn-link" href="' + h(r.data.totp.uri) + '">Open in authenticator</a>'
+        + '<div class="field"><label>Or type this key</label><div class="secret-box">' + h(r.data.totp.secret) + '</div></div>'
+        + '<form onsubmit="MPCC.doEnrollVerify(event)">'
+        + '<div class="field"><label for="g-code">6-digit code</label><input id="g-code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div>'
+        + '<button class="btn-main" id="gate-go" type="submit">Finish setup</button></form>';
+    } catch (e) {
+      box.innerHTML = '';
+      msg((e && e.message) || 'Couldn\'t start authenticator setup. Try again.');
+    }
+  }
+  async function doEnrollVerify(ev) {
+    ev.preventDefault(); busy(true); msg('');
+    var r = await sb.auth.mfa.challengeAndVerify({ factorId: MPCC._factorId, code: $('g-code').value.trim() });
+    busy(false);
+    if (r.error) return msg('That code didn\'t match. Check the time on your phone and try the newest code.');
+    checkIn();
+  }
+  async function doChallenge(ev) {
+    ev.preventDefault(); busy(true); msg('');
+    var lf = await sb.auth.mfa.listFactors();
+    var f = lf.data && lf.data.totp && lf.data.totp[0];
+    if (!f) { busy(false); return screenEnroll(); }
+    var r = await sb.auth.mfa.challengeAndVerify({ factorId: f.id, code: $('g-code').value.trim() });
+    busy(false);
+    if (r.error) return msg('That code didn\'t match. Try the newest code in your app.');
+    var then = MPCC._afterMfa; MPCC._afterMfa = null;
+    if (then) return then();
+    checkIn();
+  }
+  async function signOut() {
+    clearCache(); stopApp();
+    if (sb) { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} }
+    me = null; lic = null; linkType = '';
+    screenSignIn({ text: 'Signed out.', ok: true });
+  }
+
+  // ── account menu ──
+  function toggleMenu() {
+    var m = $('acct-menu');
+    if (!m.classList.contains('hidden')) return m.classList.add('hidden');
+    var c = readCache(); var L = lic || (c && c.lic) || {};
+    m.innerHTML = '<div class="who">' + h((L.full_name ? L.full_name + ' ' : '') ) + '</div>'
+      + '<div class="lic-mail">' + h(me && me.email || '') + '</div>'
+      + '<div class="lic">' + (L.expires_at ? 'License ends ' + h(fmtDate(L.expires_at)) : 'License active') + '</div>'
+      + (L.is_admin ? '<button type="button" onclick="MPCC.openAdmin()">Manage licenses</button>' : '')
+      + '<button type="button" onclick="MPCC.signOut()">Sign out</button>';
+    m.classList.remove('hidden');
+  }
+
+  // ── admin ──
+  async function openAdmin() {
+    $('acct-menu').classList.add('hidden');
+    $('admin').classList.remove('hidden');
+    await loadAdmin();
+  }
+  function closeAdmin() { $('admin').classList.add('hidden'); }
+  async function loadAdmin() {
+    $('adm-list').innerHTML = '<p class="gate-help">Loading&hellip;</p>';
+    var a = await sb.from('licenses').select('*').order('created_at', { ascending: false });
+    var d = await sb.from('devices').select('*').order('last_seen', { ascending: false });
+    if (a.error || d.error) { $('adm-list').innerHTML = '<p class="gate-msg err">' + h((a.error || d.error).message) + '</p>'; return; }
+    admLicenses = a.data; admDevices = d.data;
+    renderLicenses();
+  }
+  function statusOf(L) {
+    if (!L.active) return ['Off', 'off'];
+    if (L.expires_at && new Date(L.expires_at) <= new Date()) return ['Ended', 'off'];
+    return ['Active', 'on'];
+  }
+  function renderLicenses() {
+    var q = ($('adm-search').value || '').toLowerCase();
+    var list = admLicenses.filter(function (L) {
+      return !q || [L.email, L.full_name, L.company].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    $('adm-count').textContent = 'Licensed users (' + admLicenses.length + ')';
+    if (!list.length) { $('adm-list').innerHTML = '<p class="gate-help">No one yet.</p>'; return; }
+    var monthAgo = Date.now() - 30 * 86400000;
+    $('adm-list').innerHTML = list.map(function (L) {
+      var devs = admDevices.filter(function (d) { return d.user_id === L.user_id; });
+      var live = devs.filter(function (d) { return !d.revoked; });
+      var last = devs.length ? devs[0].last_seen : null;
+      var newIn30 = devs.filter(function (d) { return new Date(d.first_seen).getTime() > monthAgo; }).length
+        + devs.filter(function (d) { return d.revoked_by === 'limit' && d.revoked_at && new Date(d.revoked_at).getTime() > monthAgo; }).length;
+      var st = statusOf(L);
+      var flag = newIn30 >= 4 ? ' <span class="pill warn">' + newIn30 + ' device changes in 30 days</span>' : '';
+      var id = h(L.user_id);
+      var html = '<div class="lic-row">'
+        + '<div class="lic-head"><span class="lic-name">' + h(L.full_name || L.email) + '</span>'
+        + '<span class="pill ' + st[1] + '">' + st[0] + '</span>' + (L.is_admin ? '<span class="pill on">Admin</span>' : '') + flag + '</div>'
+        + '<div class="lic-mail">' + h(L.email) + (L.company ? ' &middot; ' + h(L.company) : '') + '</div>'
+        + '<div class="lic-meta">Devices ' + live.length + ' of ' + L.max_devices
+        + ' &middot; Last used ' + h(ago(last))
+        + ' &middot; ' + (L.expires_at ? 'Ends ' + h(fmtDate(L.expires_at)) : 'No end date')
+        + (L.notes ? '<br>' + h(L.notes) : '') + '</div>'
+        + '<div class="lic-actions">'
+        + '<button type="button" onclick="MPCC.toggleEdit(\'' + id + '\')">Edit</button>'
+        + '<button type="button" onclick="MPCC.toggleDevs(\'' + id + '\')">Devices</button>'
+        + (L.active ? '<button type="button" class="danger" onclick="MPCC.setActive(\'' + id + '\', false)">Turn off</button>'
+                    : '<button type="button" onclick="MPCC.setActive(\'' + id + '\', true)">Turn on</button>')
+        + '<button type="button" onclick="MPCC.resetMfa(\'' + id + '\')">Reset authenticator</button>'
+        + '<button type="button" onclick="MPCC.resendInvite(\'' + id + '\')">Resend invite</button>'
+        + '</div>';
+      if (openEdit[L.user_id]) {
+        html += '<div class="lic-edit"><div class="grid2">'
+          + '<div class="field"><label>Name</label><input type="text" id="ed-name-' + id + '" value="' + h(L.full_name || '') + '"></div>'
+          + '<div class="field"><label>Department or company</label><input type="text" id="ed-co-' + id + '" value="' + h(L.company || '') + '"></div>'
+          + '<div class="field"><label>License ends</label><input type="date" id="ed-end-' + id + '" value="' + (L.expires_at ? h(L.expires_at.slice(0, 10)) : '') + '"></div>'
+          + '<div class="field"><label>Devices allowed</label><input type="number" min="1" max="10" id="ed-dev-' + id + '" value="' + h(L.max_devices) + '"></div>'
+          + '</div><div class="field"><label>Notes</label><input type="text" id="ed-notes-' + id + '" value="' + h(L.notes || '') + '"></div>'
+          + '<button class="btn-main" type="button" onclick="MPCC.saveEdit(\'' + id + '\')">Save</button></div>';
+      }
+      if (openDevs[L.user_id]) {
+        html += '<div class="lic-devs">' + (devs.length ? devs.map(function (d) {
+          return '<div class="dev-row"><span>' + h(d.label || 'Device') + '<small>'
+            + (d.revoked ? 'Signed out ' + h(ago(d.revoked_at)) + (d.revoked_by === 'limit' ? ' (another device signed in)' : ' (by you)')
+                         : 'Last used ' + h(ago(d.last_seen))) + ' &middot; first seen ' + h(fmtDate(d.first_seen)) + '</small></span>'
+            + (d.revoked ? '' : '<button type="button" onclick="MPCC.revokeDevice(\'' + h(d.id) + '\')">Sign out</button>') + '</div>';
+        }).join('') : '<p class="gate-help">No devices yet.</p>') + '</div>';
+      }
+      return html + '</div>';
+    }).join('');
+  }
+  function toggleEdit(id) { openEdit[id] = !openEdit[id]; renderLicenses(); }
+  function toggleDevs(id) { openDevs[id] = !openDevs[id]; renderLicenses(); }
+  function endOfDayIso(v) { return v ? new Date(v + 'T23:59:59').toISOString() : null; }
+  async function saveEdit(id) {
+    var upd = {
+      full_name: $('ed-name-' + id).value.trim() || null,
+      company: $('ed-co-' + id).value.trim() || null,
+      expires_at: endOfDayIso($('ed-end-' + id).value),
+      max_devices: Math.min(10, Math.max(1, parseInt($('ed-dev-' + id).value, 10) || 2)),
+      notes: $('ed-notes-' + id).value.trim() || null
+    };
+    var r = await sb.from('licenses').update(upd).eq('user_id', id);
+    if (r.error) return toast(r.error.message);
+    openEdit[id] = false; toast('Saved.'); loadAdmin();
+  }
+  async function setActive(id, on) {
+    var L = admLicenses.find(function (x) { return x.user_id === id; });
+    if (!on && !confirm('Turn off ' + (L.full_name || L.email) + '\'s license? They lose access right away.')) return;
+    var r = await sb.from('licenses').update({ active: on }).eq('user_id', id);
+    if (r.error) return toast(r.error.message);
+    if (!on) await sb.from('devices').update({ revoked: true, revoked_at: new Date().toISOString(), revoked_by: 'admin' }).eq('user_id', id).eq('revoked', false);
+    toast(on ? 'License turned on.' : 'License turned off.'); loadAdmin();
+  }
+  async function revokeDevice(devId) {
+    var r = await sb.from('devices').update({ revoked: true, revoked_at: new Date().toISOString(), revoked_by: 'admin' }).eq('id', devId);
+    if (r.error) return toast(r.error.message);
+    toast('Device signed out.'); loadAdmin();
+  }
+  async function callAdmin(body) {
+    var r = await sb.functions.invoke('mpcc-admin', { body: body });
+    if (r.error) {
+      var text = r.error.message;
+      try { var j = await r.error.context.json(); if (j && j.error) text = j.error; } catch (e) {}
+      throw new Error(text);
+    }
+    return r.data;
+  }
+  async function resetMfa(id) {
+    var L = admLicenses.find(function (x) { return x.user_id === id; });
+    if (!confirm('Reset the authenticator for ' + (L.full_name || L.email) + '? They\'ll set it up again at their next sign-in, and their devices are signed out.')) return;
+    try { await callAdmin({ action: 'reset-mfa', user_id: id }); toast('Authenticator reset.'); loadAdmin(); }
+    catch (e) { toast(e.message); }
+  }
+  async function resendInvite(id) {
+    var L = admLicenses.find(function (x) { return x.user_id === id; });
+    try {
+      var r = await callAdmin({ action: 'invite', email: L.email, full_name: L.full_name, company: L.company,
+        expires_at: L.expires_at, max_devices: L.max_devices, notes: L.notes });
+      toast(r.invited ? 'Invite sent again.' : 'They already accepted the invite. They can use Forgot password if needed.');
+    } catch (e) { toast(e.message); }
+  }
+  async function addUser(ev) {
+    ev.preventDefault();
+    var m = $('add-msg'), b = $('add-btn');
+    m.className = 'gate-msg'; m.textContent = ''; b.disabled = true;
+    try {
+      var r = await callAdmin({
+        action: 'invite', email: $('add-email').value.trim(), full_name: $('add-name').value.trim(),
+        company: $('add-company').value.trim(), expires_at: endOfDayIso($('add-end').value),
+        max_devices: parseInt($('add-devices').value, 10) || 2, notes: $('add-notes').value.trim()
+      });
+      m.className = 'gate-msg ok';
+      m.textContent = r.invited ? 'Invite sent to ' + $('add-email').value.trim() + '.' : 'License updated. They already have an account.';
+      $('adm-add').reset(); $('add-devices').value = 2;
+      loadAdmin();
+    } catch (e) { m.className = 'gate-msg err'; m.textContent = e.message; }
+    b.disabled = false;
+  }
+
+  // Re-check the license when the app comes back on screen.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && sb && me && navigator.onLine !== false &&
+        $('gate').classList.contains('hidden') && Date.now() - lastCheck > MPCC_CONFIG.recheckMinutes * 60000) {
+      checkIn();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var m = $('acct-menu');
+    if (!m.classList.contains('hidden') && !m.contains(e.target) && e.target.id !== 'acct-btn') m.classList.add('hidden');
+  });
+
+  return { boot: boot, screenSignIn: screenSignIn, screenForgot: screenForgot, doSignIn: doSignIn, doForgot: doForgot,
+    doSetPassword: doSetPassword, doEnrollVerify: doEnrollVerify, doChallenge: doChallenge, signOut: signOut,
+    toggleMenu: toggleMenu, openAdmin: openAdmin, closeAdmin: closeAdmin, renderLicenses: renderLicenses,
+    toggleEdit: toggleEdit, toggleDevs: toggleDevs, saveEdit: saveEdit, setActive: setActive,
+    revokeDevice: revokeDevice, resetMfa: resetMfa, resendInvite: resendInvite, addUser: addUser };
+})();
+MPCC.boot();
 </script>
 </body>
 </html>
